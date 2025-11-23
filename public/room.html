@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D&D Sanal Masaüstü - Oda Yönetimi</title>
+  <link rel="stylesheet" href="/css/room.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Oda Oluşturma Bölümü -->
+    <div class="create-room-section">
+      <h2>Yeni Oda Oluştur</h2>
+      <div class="form-group">
+        <label for="roomName">Oda Adı:</label>
+        <input type="text" id="roomName" placeholder="Oda adı girin">
+      </div>
+      <div class="form-group">
+        <label for="roomPassword">Şifre (İsteğe Bağlı):</label>
+        <input type="password" id="roomPassword" placeholder="Şifre girin (isteğe bağlı)">
+      </div>
+      <div class="form-group">
+        <label for="maxPlayers">Maksimum Oyuncu:</label>
+        <select id="maxPlayers">
+          <option value="2">2 Oyuncu</option>
+          <option value="3">3 Oyuncu</option>
+          <option value="4" selected>4 Oyuncu</option>
+          <option value="5">5 Oyuncu</option>
+          <option value="6">6 Oyuncu</option>
+        </select>
+      </div>
+      <button id="createRoomBtn" class="btn btn-primary">Oda Oluştur</button>
+    </div>
+
+    <!-- Oda Listesi Bölümü -->
+    <div class="room-list-section">
+      <h2>Mevcut Odalar</h2>
+      <div class="room-filters">
+        <input type="text" id="roomSearch" placeholder="Oda ara...">
+        <button id="refreshRooms" class="btn btn-secondary">Yenile</button>
+      </div>
+      <div id="roomList" class="room-list">
+        <!-- Odalar buraya eklenecek -->
+        <div class="empty-state">Yükleniyor...</div>
+      </div>
+    </div>
+
+    <!-- Davet Kodu ile Katılma Modalı -->
+    <div id="inviteModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Davet Kodu ile Katıl</h3>
+        <div class="form-group">
+          <input type="text" id="inviteCode" placeholder="Davet kodunu girin">
+          <button id="joinWithCodeBtn" class="btn btn-primary">Katıl</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oda Şifre Giriş Modalı -->
+    <div id="passwordModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Odaya Katıl</h3>
+        <div class="form-group">
+          <input type="password" id="roomPasswordInput" placeholder="Oda şifresini girin">
+          <button id="joinRoomBtn" class="btn btn-primary">Katıl</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/room.js" type="module"></script>
+</body>
+</html>
